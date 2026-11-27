@@ -1,0 +1,29 @@
+{
+  "library": "0.6.0",
+  "locale": "es",
+  "theme": {
+    "palette": "night",
+    "font": "default",
+    "radius": "none"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero-minimal",
+      "props": {
+        "headline": "Clases de guitarra a domicilio",
+        "cta": {
+          "label": "Escríbeme",
+          "action": "whatsapp"
+        }
+      }
+    },
+    {
+      "id": "cierre",
+      "type": "footer",
+      "props": {
+        "businessName": "Clases con Beto"
+      }
+    }
+  ]
+}

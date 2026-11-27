@@ -1,7 +1,9 @@
 import { about } from "./sections/about/definition";
 import { contact } from "./sections/contact/definition";
 import { faq } from "./sections/faq/definition";
+import { footer } from "./sections/footer/definition";
 import { gallery } from "./sections/gallery/definition";
+import { map } from "./sections/map/definition";
 import { menuOrPrices } from "./sections/menu-or-prices/definition";
 import { testimonials } from "./sections/testimonials/definition";
 import { heroCentered } from "./sections/hero-centered/definition";
@@ -23,9 +25,11 @@ export const sectionDefinitions = [
   testimonials,
   faq,
   contact,
+  map,
+  footer,
 ] as const;
 
 export type SectionType = (typeof sectionDefinitions)[number]["type"];
 
 /** Versión de la librería. Subirla al cambiar secciones; los cambios deben ser compatibles. */
-export const LIBRARY_VERSION = "0.5.0";
+export const LIBRARY_VERSION = "0.6.0";

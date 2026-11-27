@@ -17,6 +17,8 @@ const loaders: Record<SectionType, () => Promise<{ default: Component }>> = {
   testimonials: () => import("./sections/testimonials/Testimonials.vue"),
   faq: () => import("./sections/faq/Faq.vue"),
   contact: () => import("./sections/contact/Contact.vue"),
+  map: () => import("./sections/map/MapSection.vue"),
+  footer: () => import("./sections/footer/Footer.vue"),
 };
 
 const cache = new Map<string, Component>();

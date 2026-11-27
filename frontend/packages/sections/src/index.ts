@@ -11,3 +11,11 @@ export {
   type PlaceholderKey,
 } from "./locale";
 export { defineSection, type SectionDefinition } from "./types";
+export {
+  sampleFixtures,
+  samplePage,
+  sampleHeroCentered,
+  sampleHeroFullImage,
+  sampleHeroMinimal,
+  type SampleFixture,
+} from "./fixtures";
