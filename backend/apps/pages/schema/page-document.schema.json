@@ -95,7 +95,8 @@
                     "properties": {
                       "label": {
                         "type": "string",
-                        "maxLength": 30
+                        "maxLength": 30,
+                        "description": "Texto del botón, en las palabras del cliente."
                       },
                       "action": {
                         "type": "string",
@@ -103,7 +104,215 @@
                           "whatsapp",
                           "call",
                           "form"
-                        ]
+                        ],
+                        "description": "Qué pasa al tocarlo: escribir por WhatsApp, llamar o abrir el formulario."
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "action"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "headline",
+                  "cta"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "props"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "type": {
+                "type": "string",
+                "const": "hero-centered"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "align": {
+                    "type": "string",
+                    "enum": [
+                      "center",
+                      "left"
+                    ],
+                    "default": "center"
+                  },
+                  "headline": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "Titular principal. Solo con datos del cliente."
+                  },
+                  "subheadline": {
+                    "type": "string",
+                    "maxLength": 160
+                  },
+                  "cta": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "maxLength": 30,
+                        "description": "Texto del botón, en las palabras del cliente."
+                      },
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "whatsapp",
+                          "call",
+                          "form"
+                        ],
+                        "description": "Qué pasa al tocarlo: escribir por WhatsApp, llamar o abrir el formulario."
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "action"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "headline",
+                  "cta"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "props"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "type": {
+                "type": "string",
+                "const": "hero-full-image"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "overlay": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "soft",
+                      "strong"
+                    ],
+                    "default": "soft",
+                    "description": "Velo sobre la foto. Más fuerte cuando la foto tiene mucho detrás del texto."
+                  },
+                  "headline": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "Titular principal. Solo con datos del cliente."
+                  },
+                  "subheadline": {
+                    "type": "string",
+                    "maxLength": 160
+                  },
+                  "imageId": {
+                    "type": "string",
+                    "description": "ID de un asset subido por el cliente."
+                  },
+                  "cta": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "maxLength": 30,
+                        "description": "Texto del botón, en las palabras del cliente."
+                      },
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "whatsapp",
+                          "call",
+                          "form"
+                        ],
+                        "description": "Qué pasa al tocarlo: escribir por WhatsApp, llamar o abrir el formulario."
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "action"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "headline",
+                  "cta"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "props"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "type": {
+                "type": "string",
+                "const": "hero-minimal"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "headline": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "Titular principal. Solo con datos del cliente."
+                  },
+                  "cta": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "maxLength": 30,
+                        "description": "Texto del botón, en las palabras del cliente."
+                      },
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "whatsapp",
+                          "call",
+                          "form"
+                        ],
+                        "description": "Qué pasa al tocarlo: escribir por WhatsApp, llamar o abrir el formulario."
                       }
                     },
                     "required": [

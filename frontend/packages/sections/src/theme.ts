@@ -87,6 +87,12 @@ export const fonts = {
   },
 } as const;
 
+/** Velo sobre una foto, con la tinta de la paleta: las secciones no escriben colores. */
+function scrim(hex: string, alpha: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
 /** Junta las descripciones en una guía para el agente, dentro del JSON Schema. */
 function guidance(entries: Record<string, { description: string }>): string {
   return Object.entries(entries)
@@ -127,6 +133,8 @@ export function themeVars(theme: Theme): Record<string, string> {
     "--border-subtle": `1px solid ${p.border}`,
     "--elevation-sm": p.elevationSm,
     "--elevation-md": p.elevationMd,
+    "--scrim-soft": scrim(p.ink, 0.45),
+    "--scrim-strong": scrim(p.ink, 0.68),
     "--font-display": f.display,
     "--font-heading": f.heading,
     "--font-body": f.body,

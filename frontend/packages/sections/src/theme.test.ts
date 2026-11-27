@@ -15,6 +15,8 @@ const DOCUMENTED_VARS = [
   "--border-subtle",
   "--elevation-sm",
   "--elevation-md",
+  "--scrim-soft",
+  "--scrim-strong",
   "--font-display",
   "--font-heading",
   "--font-body",
