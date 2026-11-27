@@ -45,4 +45,17 @@ describe("testimonials", () => {
   it("omite el título cuando el cliente no lo dio", () => {
     expect(mount(Testimonials, { props: minimal }).find("h2").exists()).toBe(false);
   });
+
+  it("dibuja dos testimonios de la misma persona", () => {
+    const wrapper = mount(Testimonials, {
+      props: {
+        items: [
+          { quote: "El pan sabe como el de antes.", author: "Luis" },
+          { quote: "Siempre llegan a tiempo.", author: "Luis" },
+        ],
+      },
+    });
+    expect(wrapper.findAll("blockquote")).toHaveLength(2);
+    expect(wrapper.text()).toContain("Siempre llegan a tiempo");
+  });
 });

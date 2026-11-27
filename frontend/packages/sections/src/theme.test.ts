@@ -57,6 +57,15 @@ describe.each(Object.entries(palettes))("paleta %s", (_key, p) => {
   });
 });
 
+describe("bordes", () => {
+  // menu-or-prices, faq, contact, map y footer separan con --border-subtle.
+  // Un borde transparente les quita la separación en esa paleta.
+  it.each(Object.entries(palettes))("la paleta %s tiene un borde visible", (_key, p) => {
+    expect(p.border).not.toBe("transparent");
+    expect(contrastRatio(p.border, p.surface)).toBeGreaterThan(1.1);
+  });
+});
+
 describe("themeVars", () => {
   it.each(Object.keys(palettes))("emite todas las variables documentadas con la paleta %s", (palette) => {
     const theme = { palette, font: "default", radius: "md" } as Theme;
