@@ -1,6 +1,8 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import Contact from "./Contact.vue";
+import { contact } from "./definition";
+import { assertSectionContract, sectionSource } from "../../test/section-contract";
 
 describe("contact", () => {
   it("muestra solo los datos que dio el cliente", () => {
@@ -30,5 +32,14 @@ describe("contact", () => {
       },
     });
     expect(wrapper.findAll("dt")).toHaveLength(4);
+  });
+
+  it("cumple el contrato de sección", () => {
+    assertSectionContract({
+      definition: contact,
+      component: Contact,
+      minimalProps: { title: "Contáctanos" },
+      source: sectionSource("contact"),
+    });
   });
 });

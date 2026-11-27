@@ -2,6 +2,8 @@ import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import { defineComponent, h } from "vue";
 import HeroSplit from "./HeroSplit.vue";
+import { heroSplit } from "./definition";
+import { assertSectionContract, sectionSource } from "../../test/section-contract";
 import type { HeroSplitProps } from "./definition";
 import { provideLocale, placeholder, type Locale } from "../../locale";
 import { sourceOf } from "../../test/source";
@@ -49,5 +51,14 @@ describe("hero-split", () => {
     const style = sourceOf("src/sections/hero-split/HeroSplit.vue");
     expect(style).toMatch(/overflow-wrap:\s*anywhere/);
     expect(style).toMatch(/min-width:\s*0/);
+  });
+
+  it("cumple el contrato de sección", () => {
+    assertSectionContract({
+      definition: heroSplit,
+      component: HeroSplit,
+      minimalProps: minimal,
+      source: sectionSource("hero-split"),
+    });
   });
 });

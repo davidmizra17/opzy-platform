@@ -1,6 +1,8 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import ServicesGrid from "./ServicesGrid.vue";
+import { servicesGrid } from "./definition";
+import { assertSectionContract, sectionSource } from "../../test/section-contract";
 import { sourceOf } from "../../test/source";
 
 const minimal = { title: "Lo que hacemos", columns: 3 as const, items: [{ name: "Pan del día" }] };
@@ -35,5 +37,14 @@ describe("services-grid", () => {
     const style = sourceOf("src/sections/services-grid/ServicesGrid.vue");
     expect(style).toMatch(/overflow-wrap:\s*anywhere/);
     expect(style).toMatch(/min-width:\s*0/);
+  });
+
+  it("cumple el contrato de sección", () => {
+    assertSectionContract({
+      definition: servicesGrid,
+      component: ServicesGrid,
+      minimalProps: minimal,
+      source: sectionSource("services-grid"),
+    });
   });
 });
