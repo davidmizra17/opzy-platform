@@ -2,13 +2,32 @@
   "library": "0.1.0",
   "theme": {
     "palettes": [
-      "default",
-      "warm",
-      "night"
+      {
+        "key": "default",
+        "description": "Taller: blanco, tinta oscura y líneas finas. Para oficios, servicios técnicos y clínicas que necesitan verse directos y confiables."
+      },
+      {
+        "key": "warm",
+        "description": "Mercado: crema, terracota y esquinas generosas. Para panaderías, cafés y comercio artesanal que quieren sentirse hechos a mano."
+      },
+      {
+        "key": "barrio",
+        "description": "Barrio: verde profundo con acento mostaza y tarjetas elevadas. Para negocios familiares de cara al consumidor, como clínicas, estéticas y tiendas de barrio."
+      },
+      {
+        "key": "night",
+        "description": "Noche: fondo oscuro con acento celeste. Para negocios nocturnos como bares, salones de eventos y estudios de tatuaje."
+      }
     ],
     "fonts": [
-      "default",
-      "serif"
+      {
+        "key": "default",
+        "description": "Inter en todo: neutra y muy legible en pantallas chicas. Es la opción segura para servicios y oficios."
+      },
+      {
+        "key": "serif",
+        "description": "Fraunces en los títulos e Inter en el cuerpo: más cálida y artesanal. Va bien con comida, cuidado personal y oficios tradicionales."
+      }
     ],
     "radius": [
       "none",

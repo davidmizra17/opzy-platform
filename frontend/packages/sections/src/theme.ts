@@ -87,14 +87,25 @@ export const fonts = {
   },
 } as const;
 
+/** Junta las descripciones en una guía para el agente, dentro del JSON Schema. */
+function guidance(entries: Record<string, { description: string }>): string {
+  return Object.entries(entries)
+    .map(([key, value]) => `${key} — ${value.description}`)
+    .join(" / ");
+}
+
 const radii = { none: "0", sm: "6px", md: "12px", lg: "24px" } as const;
 
 /** Esquina de las tarjetas que viven dentro de una sección: un paso más cerrada. */
 const innerRadii = { none: "0", sm: "4px", md: "8px", lg: "14px" } as const;
 
 export const themeSchema = z.object({
-  palette: z.enum(Object.keys(palettes) as [keyof typeof palettes, ...(keyof typeof palettes)[]]),
-  font: z.enum(Object.keys(fonts) as [keyof typeof fonts, ...(keyof typeof fonts)[]]),
+  palette: z
+    .enum(Object.keys(palettes) as [keyof typeof palettes, ...(keyof typeof palettes)[]])
+    .describe(`Paleta de la página. Elegir según el giro del negocio. ${guidance(palettes)}`),
+  font: z
+    .enum(Object.keys(fonts) as [keyof typeof fonts, ...(keyof typeof fonts)[]])
+    .describe(`Tipografía de la página. ${guidance(fonts)}`),
   radius: z.enum(["none", "sm", "md", "lg"]),
 });
 

@@ -7,39 +7,21 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { zodToJsonSchema } from "zod-to-json-schema";
-import { LIBRARY_VERSION, sectionDefinitions } from "../src/definitions";
-import { pageDocumentSchema } from "../src/document";
-import { fonts, palettes } from "../src/theme";
+import { buildCatalog, buildPageSchema } from "./catalog";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const distDir = resolve(here, "../dist");
 const backendDir = resolve(here, "../../../../backend/apps/pages/schema");
 
-const catalog = {
-  library: LIBRARY_VERSION,
-  theme: {
-    palettes: Object.keys(palettes),
-    fonts: Object.keys(fonts),
-    radius: ["none", "sm", "md", "lg"],
-  },
-  sections: sectionDefinitions.map((def) => ({
-    type: def.type,
-    description: def.description,
-    props: zodToJsonSchema(def.props, { target: "jsonSchema2019-09", $refStrategy: "none" }),
-  })),
-};
-
-const { $schema: _ignored, ...pageSchema } = zodToJsonSchema(pageDocumentSchema, {
-  target: "jsonSchema2019-09",
-  $refStrategy: "none",
-}) as Record<string, unknown>;
-const output = { $schema: "https://json-schema.org/draft/2020-12/schema", ...pageSchema };
+const catalog = buildCatalog();
+const pageSchema = buildPageSchema();
 
 for (const dir of [distDir, backendDir]) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(resolve(dir, "catalog.json"), JSON.stringify(catalog, null, 2) + "\n");
-  writeFileSync(resolve(dir, "page-document.schema.json"), JSON.stringify(output, null, 2) + "\n");
+  writeFileSync(resolve(dir, "page-document.schema.json"), JSON.stringify(pageSchema, null, 2) + "\n");
 }
 
-console.log(`Catálogo ${LIBRARY_VERSION}: ${catalog.sections.length} secciones -> dist/ y backend/apps/pages/schema/`);
+console.log(
+  `Catálogo ${catalog.library}: ${catalog.sections.length} secciones, ${catalog.theme.palettes.length} paletas -> dist/ y backend/apps/pages/schema/`,
+);

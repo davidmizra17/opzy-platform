@@ -20,15 +20,18 @@
           "enum": [
             "default",
             "warm",
+            "barrio",
             "night"
-          ]
+          ],
+          "description": "Paleta de la página. Elegir según el giro del negocio. default — Taller: blanco, tinta oscura y líneas finas. Para oficios, servicios técnicos y clínicas que necesitan verse directos y confiables. / warm — Mercado: crema, terracota y esquinas generosas. Para panaderías, cafés y comercio artesanal que quieren sentirse hechos a mano. / barrio — Barrio: verde profundo con acento mostaza y tarjetas elevadas. Para negocios familiares de cara al consumidor, como clínicas, estéticas y tiendas de barrio. / night — Noche: fondo oscuro con acento celeste. Para negocios nocturnos como bares, salones de eventos y estudios de tatuaje."
         },
         "font": {
           "type": "string",
           "enum": [
             "default",
             "serif"
-          ]
+          ],
+          "description": "Tipografía de la página. default — Inter en todo: neutra y muy legible en pantallas chicas. Es la opción segura para servicios y oficios. / serif — Fraunces en los títulos e Inter en el cuerpo: más cálida y artesanal. Va bien con comida, cuidado personal y oficios tradicionales."
         },
         "radius": {
           "type": "string",
