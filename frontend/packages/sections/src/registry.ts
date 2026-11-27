@@ -14,6 +14,8 @@ const loaders: Record<SectionType, () => Promise<{ default: Component }>> = {
   about: () => import("./sections/about/About.vue"),
   "menu-or-prices": () => import("./sections/menu-or-prices/MenuOrPrices.vue"),
   gallery: () => import("./sections/gallery/Gallery.vue"),
+  testimonials: () => import("./sections/testimonials/Testimonials.vue"),
+  faq: () => import("./sections/faq/Faq.vue"),
   contact: () => import("./sections/contact/Contact.vue"),
 };
 

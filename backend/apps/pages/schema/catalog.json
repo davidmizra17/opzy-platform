@@ -1,5 +1,5 @@
 {
-  "library": "0.4.0",
+  "library": "0.5.0",
   "theme": {
     "palettes": [
       {
@@ -441,6 +441,96 @@
         },
         "required": [
           "imageIds"
+        ],
+        "additionalProperties": false,
+        "$schema": "https://json-schema.org/draft/2019-09/schema#"
+      }
+    },
+    {
+      "type": "testimonials",
+      "description": "Solo testimonios que el cliente proporcionó, con el nombre de quien los dijo. Nunca escribir uno.",
+      "props": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "quote": {
+                  "type": "string",
+                  "maxLength": 280,
+                  "description": "Palabras textuales de quien lo dijo."
+                },
+                "author": {
+                  "type": "string",
+                  "maxLength": 60,
+                  "description": "Quién lo dijo. Sin nombre no se publica."
+                },
+                "role": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "quote",
+                "author"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 6,
+            "description": "Si el cliente no dio testimonios, no usar esta sección."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "$schema": "https://json-schema.org/draft/2019-09/schema#"
+      }
+    },
+    {
+      "type": "faq",
+      "description": "Preguntas frecuentes con las respuestas que dio el cliente.",
+      "props": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "answer": {
+                  "type": "string",
+                  "maxLength": 400,
+                  "description": "La respuesta del cliente, sin inventar detalles."
+                }
+              },
+              "required": [
+                "question",
+                "answer"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "items"
         ],
         "additionalProperties": false,
         "$schema": "https://json-schema.org/draft/2019-09/schema#"
