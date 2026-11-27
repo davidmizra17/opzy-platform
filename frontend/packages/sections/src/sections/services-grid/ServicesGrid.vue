@@ -17,15 +17,52 @@ const props = defineProps<ServicesGridProps>();
 </template>
 
 <style scoped>
-.services { padding: var(--space-xl) var(--space-lg); }
-h2 { font: var(--font-heading); color: var(--color-ink); margin: 0 0 var(--space-lg); }
-ul {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; gap: var(--space-md);
-  grid-template-columns: 1fr;
+.services {
+  padding: var(--space-xl) var(--space-lg);
+  max-width: var(--page-max);
+  margin: 0 auto;
 }
-@media (min-width: 768px) { ul { grid-template-columns: repeat(var(--cols), 1fr); } }
-li { padding: var(--space-md); border-radius: var(--radius); background: var(--color-surface-muted); }
-h3 { margin: 0 0 var(--space-xs); color: var(--color-ink); }
-p { margin: 0; color: var(--color-ink-soft); }
+h2 {
+  font: var(--font-heading);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-lg);
+  overflow-wrap: anywhere;
+}
+/*
+ * auto-fit en lugar de repeat(var(--cols), 1fr): con un solo servicio la tarjeta
+ * mide lo que necesita en vez de estirarse a un tercio de la página.
+ */
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+@media (min-width: 768px) {
+  .services { padding: var(--space-2xl) var(--space-lg); }
+  /* El ancho máximo respeta las columnas que pidió el agente. */
+  ul { max-width: calc(var(--cols) * 20rem + (var(--cols) - 1) * var(--space-md)); }
+}
+li {
+  min-width: 0;
+  padding: var(--space-md);
+  border: var(--border-subtle);
+  border-radius: var(--radius-inner);
+  background: var(--color-surface-muted);
+  box-shadow: var(--elevation-sm);
+}
+h3 {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+p {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-base);
+  overflow-wrap: anywhere;
+}
 </style>

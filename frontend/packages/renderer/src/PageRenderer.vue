@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { themeVars, type PageDocument } from "@opzy/sections";
+import { provideLocale, themeVars, type PageDocument } from "@opzy/sections";
 import { sectionComponent } from "@opzy/sections/registry";
 
 const props = defineProps<{ document: PageDocument }>();
+
+/** Las secciones leen el idioma para sus placeholders. */
+provideLocale(() => props.document.locale);
 
 const style = computed(() => ({
   ...themeVars(props.document.theme),

@@ -8,4 +8,4 @@ export const sectionDefinitions = [heroSplit, servicesGrid, contact] as const;
 export type SectionType = (typeof sectionDefinitions)[number]["type"];
 
 /** Versión de la librería. Subirla al cambiar secciones; los cambios deben ser compatibles. */
-export const LIBRARY_VERSION = "0.1.0";
+export const LIBRARY_VERSION = "0.2.0";
