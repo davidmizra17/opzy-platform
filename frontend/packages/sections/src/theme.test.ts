@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+import { contrastRatio } from "./test/contrast";
+import { fonts, palettes, themeVars, type Theme } from "./theme";
+
+/** Variables que toda sección puede usar. Si una falta, las secciones se rompen en silencio. */
+const DOCUMENTED_VARS = [
+  "--color-brand",
+  "--color-on-brand",
+  "--color-accent",
+  "--color-on-accent",
+  "--color-ink",
+  "--color-ink-soft",
+  "--color-surface",
+  "--color-surface-muted",
+  "--border-subtle",
+  "--elevation-sm",
+  "--elevation-md",
+  "--font-display",
+  "--font-heading",
+  "--font-body",
+  "--text-sm",
+  "--text-base",
+  "--text-lg",
+  "--radius",
+  "--radius-inner",
+  "--space-xs",
+  "--space-sm",
+  "--space-md",
+  "--space-lg",
+  "--space-xl",
+  "--space-2xl",
+  "--measure",
+  "--page-max",
+] as const;
+
+describe.each(Object.entries(palettes))("paleta %s", (_key, p) => {
+  it("ink sobre surface pasa AA para texto normal", () => {
+    expect(contrastRatio(p.ink, p.surface)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("inkSoft sobre surface pasa AA para texto normal", () => {
+    expect(contrastRatio(p.inkSoft, p.surface)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("ink sobre surfaceMuted pasa AA para texto normal", () => {
+    expect(contrastRatio(p.ink, p.surfaceMuted)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("onBrand sobre brand pasa AA para texto normal", () => {
+    expect(contrastRatio(p.onBrand, p.brand)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("onAccent sobre accent pasa AA para texto normal", () => {
+    expect(contrastRatio(p.onAccent, p.accent)).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe("themeVars", () => {
+  it.each(Object.keys(palettes))("emite todas las variables documentadas con la paleta %s", (palette) => {
+    const theme = { palette, font: "default", radius: "md" } as Theme;
+    const vars = themeVars(theme);
+    for (const name of DOCUMENTED_VARS) {
+      expect(vars[name], `falta ${name}`).toBeTruthy();
+    }
+  });
+
+  it("deriva --radius-inner de --radius y mantiene none en none", () => {
+    const none = themeVars({ palette: "default", font: "default", radius: "none" } as Theme);
+    expect(none["--radius"]).toBe("0");
+    expect(none["--radius-inner"]).toBe("0");
+
+    const lg = themeVars({ palette: "default", font: "default", radius: "lg" } as Theme);
+    expect(lg["--radius-inner"]).not.toBe(lg["--radius"]);
+  });
+});
+
+describe("guía para el agente", () => {
+  it.each(Object.entries(palettes))("la paleta %s describe para qué giro sirve", (_key, p) => {
+    expect(p.description.length).toBeGreaterThan(20);
+  });
+
+  it.each(Object.entries(fonts))("la tipografía %s trae descripción", (_key, f) => {
+    expect(f.description.length).toBeGreaterThan(20);
+  });
+});
