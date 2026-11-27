@@ -34,3 +34,6 @@ cdk.out/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Brainstorming (visual companion)
+.superpowers/
