@@ -11,6 +11,9 @@ const loaders: Record<SectionType, () => Promise<{ default: Component }>> = {
   "hero-full-image": () => import("./sections/hero-full-image/HeroFullImage.vue"),
   "hero-minimal": () => import("./sections/hero-minimal/HeroMinimal.vue"),
   "services-grid": () => import("./sections/services-grid/ServicesGrid.vue"),
+  about: () => import("./sections/about/About.vue"),
+  "menu-or-prices": () => import("./sections/menu-or-prices/MenuOrPrices.vue"),
+  gallery: () => import("./sections/gallery/Gallery.vue"),
   contact: () => import("./sections/contact/Contact.vue"),
 };
 
