@@ -1,9 +1,10 @@
 import { contact } from "./sections/contact/definition";
+import { heroCentered } from "./sections/hero-centered/definition";
 import { heroSplit } from "./sections/hero-split/definition";
 import { servicesGrid } from "./sections/services-grid/definition";
 
 /** Todas las secciones disponibles. Agregar una nueva aquí y en registry.ts. */
-export const sectionDefinitions = [heroSplit, servicesGrid, contact] as const;
+export const sectionDefinitions = [heroSplit, heroCentered, servicesGrid, contact] as const;
 
 export type SectionType = (typeof sectionDefinitions)[number]["type"];
 

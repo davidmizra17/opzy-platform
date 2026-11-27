@@ -7,6 +7,7 @@ import type { SectionType } from "./definitions";
  */
 const loaders: Record<SectionType, () => Promise<{ default: Component }>> = {
   "hero-split": () => import("./sections/hero-split/HeroSplit.vue"),
+  "hero-centered": () => import("./sections/hero-centered/HeroCentered.vue"),
   "services-grid": () => import("./sections/services-grid/ServicesGrid.vue"),
   contact: () => import("./sections/contact/Contact.vue"),
 };

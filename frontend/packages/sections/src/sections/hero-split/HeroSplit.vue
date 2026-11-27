@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HeroSplitProps } from "./definition";
 import { usePlaceholder } from "../../locale";
+import CtaLink from "../shared/CtaLink.vue";
 
 const props = defineProps<HeroSplitProps>();
 const placeholder = usePlaceholder();
@@ -11,7 +12,7 @@ const placeholder = usePlaceholder();
     <div class="copy">
       <h1>{{ props.headline || placeholder("headline") }}</h1>
       <p v-if="props.subheadline">{{ props.subheadline }}</p>
-      <a class="cta" :data-action="props.cta.action">{{ props.cta.label }}</a>
+      <CtaLink :cta="props.cta" />
     </div>
     <div class="media" :data-image="props.imageId ?? ''" aria-hidden="true" />
   </section>
@@ -44,17 +45,6 @@ p {
   margin: 0 0 var(--space-md);
   max-width: var(--measure);
   overflow-wrap: anywhere;
-}
-.cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius);
-  background: var(--color-brand);
-  color: var(--color-on-brand);
-  font-weight: 600;
-  text-decoration: none;
 }
 .media {
   aspect-ratio: 4 / 3;
