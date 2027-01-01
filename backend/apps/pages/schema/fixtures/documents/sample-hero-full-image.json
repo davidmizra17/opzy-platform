@@ -1,0 +1,32 @@
+{
+  "library": "0.6.0",
+  "locale": "es",
+  "theme": {
+    "palette": "barrio",
+    "font": "serif",
+    "radius": "md"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero-full-image",
+      "props": {
+        "overlay": "soft",
+        "headline": "Salón Aurora",
+        "subheadline": "Corte, color y peinado.",
+        "imageId": "foto-salon",
+        "cta": {
+          "label": "Agendar cita",
+          "action": "whatsapp"
+        }
+      }
+    },
+    {
+      "id": "cierre",
+      "type": "footer",
+      "props": {
+        "businessName": "Salón Aurora"
+      }
+    }
+  ]
+}

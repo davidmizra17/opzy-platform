@@ -11,6 +11,8 @@
   },
   "scripts": {
     "build:catalog": "tsx scripts/build-catalog.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
@@ -21,8 +23,12 @@
   },
   "devDependencies": {
     "@types/node": "^22",
+    "@vitejs/plugin-vue": "^5.1.0",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^31.0.1",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
+    "vitest": "^2.1.9",
     "vue": "^3.5.0",
     "vue-tsc": "^2.1.0",
     "zod-to-json-schema": "^3.23.5"

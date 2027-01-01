@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineSection } from "../../types";
+import { ctaSchema, type Cta } from "../shared/cta";
 
 /** Props del componente. El compilador de Vue necesita una interfaz explícita. */
 export interface HeroSplitProps {
@@ -7,7 +8,7 @@ export interface HeroSplitProps {
   headline: string;
   subheadline?: string;
   imageId?: string;
-  cta: { label: string; action: "whatsapp" | "call" | "form" };
+  cta: Cta;
 }
 
 export const heroSplit = defineSection({
@@ -19,9 +20,6 @@ export const heroSplit = defineSection({
     headline: z.string().max(80).describe("Titular principal. Solo con datos del cliente."),
     subheadline: z.string().max(160).optional(),
     imageId: z.string().optional().describe("ID de un asset subido por el cliente."),
-    cta: z.object({
-      label: z.string().max(30),
-      action: z.enum(["whatsapp", "call", "form"]),
-    }),
+    cta: ctaSchema,
   }) satisfies z.ZodType<HeroSplitProps, z.ZodTypeDef, unknown>,
 });

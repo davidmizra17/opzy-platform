@@ -26,4 +26,5 @@ jobs:
       - run: pnpm install --frozen-lockfile || pnpm install
       - run: pnpm --filter @opzy/sections build:catalog
       - run: pnpm -r typecheck
+      - run: pnpm -r test
       - run: pnpm -r build

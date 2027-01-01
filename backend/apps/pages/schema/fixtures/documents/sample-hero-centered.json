@@ -1,0 +1,31 @@
+{
+  "library": "0.6.0",
+  "locale": "es",
+  "theme": {
+    "palette": "default",
+    "font": "default",
+    "radius": "sm"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero-centered",
+      "props": {
+        "align": "center",
+        "headline": "Plomería Rivas: fugas y destapes el mismo día",
+        "subheadline": "Presupuesto antes de empezar.",
+        "cta": {
+          "label": "Llamar ahora",
+          "action": "call"
+        }
+      }
+    },
+    {
+      "id": "cierre",
+      "type": "footer",
+      "props": {
+        "businessName": "Plomería Rivas"
+      }
+    }
+  ]
+}
