@@ -57,6 +57,23 @@ describe.each(Object.entries(palettes))("paleta %s", (_key, p) => {
   });
 });
 
+describe.each(Object.keys(palettes) as Theme["palette"][])("velo sobre foto en %s", (palette) => {
+  /** El peor caso es una foto blanca o negra debajo del velo. */
+  const blend = (rgba: string, photo: number) => {
+    const [r = 0, g = 0, b = 0, a = 0] = rgba.match(/[\d.]+/g)!.map(Number);
+    const mix = (c: number) => Math.round(a * c + (1 - a) * photo);
+    return `#${[r, g, b].map((c) => mix(c).toString(16).padStart(2, "0")).join("")}`;
+  };
+
+  it.each(["--scrim-soft", "--scrim-strong"])("el texto sobre %s pasa AA", (name) => {
+    const vars = themeVars({ palette, font: "default", radius: "md" });
+    for (const photo of [0, 255]) {
+      const background = blend(vars[name]!, photo);
+      expect(contrastRatio(palettes[palette].surface, background)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
 describe("bordes", () => {
   // menu-or-prices, faq, contact, map y footer separan con --border-subtle.
   // Un borde transparente les quita la separación en esa paleta.
